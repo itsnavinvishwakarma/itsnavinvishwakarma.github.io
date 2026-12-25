@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itsnavinvishwakarma.github.io/sitemap.xml
