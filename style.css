@@ -269,9 +269,9 @@ footer{color:var(--soft);margin-top:72px}
 .pframe::before{border-right:0;border-bottom:0;-webkit-mask:linear-gradient(135deg,#000 12%,transparent 46%);mask:linear-gradient(135deg,#000 12%,transparent 46%)}
 .pframe::after{border-left:0;border-top:0;-webkit-mask:linear-gradient(-45deg,#000 12%,transparent 46%);mask:linear-gradient(-45deg,#000 12%,transparent 46%)}
 .pgrid{inset:9% 5% auto auto;width:46%;aspect-ratio:1;background:repeating-linear-gradient(#35cf5b88 0 1px,transparent 1px 12.500%),repeating-linear-gradient(90deg,#35cf5b88 0 1px,transparent 1px 12.500%);background:linear-gradient(#35cf5b77 1px,transparent 1px) 0 0/12.200% 12.200%,linear-gradient(90deg,#35cf5b77 1px,transparent 1px) 0 0/12.200% 12.200%;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent);transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px))}
-.me{position:absolute;left:9%;bottom:0;width:88%;transform:translate(calc(var(--px,0)*9px),0) scaleX(-1);transform-origin:50% 100%;transition:transform .5s var(--out);-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.me{position:absolute;left:-4%;bottom:0;width:104%;transform:translate(calc(var(--px,0)*9px),0);transform-origin:50% 100%;transition:transform .5s var(--out);-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
 .portrait .me img{display:block;width:100%;height:auto;mix-blend-mode:normal;transform:none;-webkit-mask:none;mask:none}
-.me::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 30%,#35cf5bcc,transparent 42%);mix-blend-mode:soft-light;-webkit-mask:url(navin-vishwakarma.webp) 0 0/100% 100%;mask:url(navin-vishwakarma.webp) 0 0/100% 100%}
+.me::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,#35cf5b88,transparent 42%);mix-blend-mode:soft-light;-webkit-mask:url(navin-vishwakarma.webp?v=3) 0 0/100% 100%;mask:url(navin-vishwakarma.webp?v=3) 0 0/100% 100%}
 
 /* resume button: a sheet tucked in a pocket */
 .cv{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:16px;min-height:64px;padding:10px 18px 10px 90px;border-radius:14px;color:#fff;text-align:left;text-decoration:none;transition:transform .3s var(--out)}
@@ -295,7 +295,7 @@ footer{color:var(--soft);margin-top:72px}
  .cv.sent .sheet{animation:tuck 1s var(--out)}
  @keyframes tuck{0%{transform:translateY(-26px) rotate(3deg)}45%{transform:translateY(46px);opacity:1}46%{opacity:0}70%{transform:translateY(46px);opacity:0}100%{transform:rotate(-7deg);opacity:1}}
  .me{animation:stand 1s .15s var(--out) backwards}
- @keyframes stand{from{opacity:0;transform:translateY(40px) scaleX(-1)}}
+ @keyframes stand{from{opacity:0;transform:translateY(40px)}}
  .pframe::before{animation:wipe 1.300s .4s var(--out) backwards}.pframe::after{animation:wipe2 1.300s .6s var(--out) backwards}
  @keyframes wipe{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
  @keyframes wipe2{from{clip-path:inset(100% 0 0 100%)}to{clip-path:inset(0)}}
