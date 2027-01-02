@@ -1,6 +1,6 @@
 /* shared by the home page and the project pages */
 {
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches,root=document.documentElement;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=!matchMedia('(pointer:coarse)').matches,root=document.documentElement;
   if(fine&&!calm){
     addEventListener('pointermove',e=>{root.style.setProperty('--gx',e.clientX+'px');root.style.setProperty('--gy',e.clientY+'px')},{passive:true});
     /* three green strokes on every click */

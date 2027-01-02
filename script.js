@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=!matchMedia('(pointer:coarse)').matches;
 
 /* reveal on scroll, count up numbers */
 function count(el){
@@ -148,6 +148,19 @@ phases.forEach(p=>p.addEventListener('click',()=>show(p)));show(phases[0]);
     card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--ty',(x-.5)*16+'deg');card.style.setProperty('--tx',(.5-y)*14+'deg');card.style.setProperty('--sx',x*100+'%')});
     card.addEventListener('pointerleave',()=>['--ty','--tx'].forEach(v=>card.style.removeProperty(v)));
   }
+}
+
+/* certificate viewer: the links still open the image if this can't run */
+{
+  const v=$('.viewer'),all=$$('.see'),pic=$('img',v),steps=$$('[data-go]',v);let at=0;
+  const put=i=>{at=(i+all.length)%all.length;const a=all[at];$('h3',v).textContent=a.dataset.name;$('.vbar p',v).textContent=a.dataset.org;
+    pic.src=a.href;pic.alt=`Certificate: ${a.dataset.name}, ${a.dataset.org}, awarded to Navin Vishwakarma`;$('.full',v).href=a.href;
+    const c=$('.verify',v),u=a.dataset.verify;c.hidden=!u;if(u){c.href=u;c.textContent='Verify on '+(u.includes('credly')?'Credly':'Coursera')}};
+  steps.forEach(b=>{b.hidden=all.length<2;b.onclick=()=>put(at+ +b.dataset.go)});
+  all.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();put(i);v.showModal()}));
+  $('.vclose',v).onclick=()=>v.close();
+  v.addEventListener('click',e=>{if(e.target!==v)return;const r=v.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)v.close()});
+  v.addEventListener('keydown',e=>{if(all.length>1&&/^Arrow(Left|Right)$/.test(e.key))put(at+(e.key==='ArrowRight'?1:-1))});
 }
 
 $('#copy').onclick=async e=>{
