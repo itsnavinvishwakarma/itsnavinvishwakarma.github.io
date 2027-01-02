@@ -399,13 +399,13 @@ footer{color:var(--soft);margin-top:72px}
 .degree h3{font-size:1.35rem;margin-bottom:8px}
 .degree p,.award p,.cert p{color:var(--soft)}
 .sub{font-size:1.5rem;margin:64px 0 20px}
-.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.award{position:relative;overflow:hidden;min-height:236px;padding:26px;border-radius:18px;background:linear-gradient(135deg,#1b2127,var(--panel) 65%);display:flex;flex-direction:column}
-.award::before{content:"";position:absolute;right:-26px;top:-30px;width:190px;height:150px;background:linear-gradient(200deg,var(--gold),transparent 78%);opacity:.3;clip-path:polygon(25% 0,42% 0,17% 100%,0 100%,25% 0,54% 0,71% 0,46% 100%,29% 100%,54% 0,83% 0,100% 0,75% 100%,58% 100%,83% 0);transition:transform .6s var(--out),opacity .4s}
-.award:hover::before{transform:translate(-16px,10px);opacity:.6}
-.award .rank{position:relative;margin-bottom:auto;padding-bottom:34px;font-size:clamp(2rem,3.3vw,2.7rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--gold)}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
+.award{padding:32px 0 8px;border-top:1px solid var(--line)}
+.mark{display:block;height:48px;width:auto;overflow:visible;fill:#26323a}
+.mark .on{fill:var(--gold)}
+.award .rank{color:var(--text);margin:30px 0 10px;font-size:clamp(1.9rem,3vw,2.4rem);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.award .see{margin-top:18px}
 .award h4,.cert h4{font-size:1.2rem;line-height:1.25}
-.award .see{align-self:flex-start;margin-top:16px}
 .cert{display:grid;grid-template-columns:72px 1fr auto;gap:16px 22px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
 .cert:last-child{border-bottom:1px solid var(--line)}
 .bys{grid-row:1;display:grid;gap:10px;align-self:start}
@@ -431,8 +431,46 @@ footer{color:var(--soft);margin-top:72px}
 .vnav button{border:0;background:none;padding:0 6px}.vnav button:hover,.vnav a:hover{color:var(--green)}
 .vnav [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.viewer[open]{animation:present .45s var(--out)}@keyframes present{from{opacity:0;transform:translateY(24px) scale(.94)}}}
-@media(max-width:940px){.award{padding:20px}.awards{gap:12px}}
-@media(max-width:600px){.awards{grid-template-columns:1fr}.award{min-height:168px}.cert{grid-template-columns:56px 1fr;gap:14px 16px}.by{width:56px;height:56px;border-radius:13px}.by img{width:38px;height:38px}.cert>.see{grid-column:2;justify-self:start}.cert:has(.parts) .bys{grid-row:1/3}.parts{grid-column:1/-1;grid-template-columns:1fr}.sub{margin-top:48px}.viewer{padding:14px}}
+@media(max-width:600px){.awards{grid-template-columns:1fr;gap:28px}.cert{grid-template-columns:56px 1fr;gap:14px 16px}.by{width:56px;height:56px;border-radius:13px}.by img{width:38px;height:38px}.cert>.see{grid-column:2;justify-self:start}.cert:has(.parts) .bys{grid-row:1/3}.parts{grid-column:1/-1;grid-template-columns:1fr}.sub{margin-top:48px}.viewer{padding:14px}}
 .parts li:last-child:nth-child(odd){grid-column:1/-1}
 .doing{color:var(--gold);font-weight:600;white-space:nowrap}
 @media(max-width:600px){.doing{grid-column:2}}
+
+/* artwork */
+.art{--a:var(--gold);display:block;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:radial-gradient(75% 95% at 50% 45%,color-mix(in srgb,var(--a) 20%,#0a0f13),#0a0f13)}
+.cert .art{--a:inherit}
+.art .dim{stroke:color-mix(in srgb,var(--a) 42%,#0a0f13)}
+.art .gold{stroke:var(--a);stroke-width:2.500}
+.art .dk{fill:#0a0f13}
+.art .fill{fill:color-mix(in srgb,var(--a) 55%,#0a0f13);stroke:var(--a)}
+.art .fillc{fill:var(--a)}
+.art .glint{fill:#fff}
+.art .todo{stroke:color-mix(in srgb,var(--a) 50%,#0a0f13);stroke-dasharray:4 6}
+.art .type{stroke-width:7}
+.art .caret{stroke:#fff;stroke-width:3}
+.art .run{stroke:#fff;stroke-width:3;stroke-dasharray:0 1;opacity:0}
+.art g,.art .tw{transform-box:fill-box;transform-origin:center}
+.cert{grid-template-columns:220px 72px 1fr auto;column-gap:24px}
+.cert .art{grid-column:1;grid-row:1/span 2;width:220px;height:100%;min-height:150px;border-radius:16px}
+.cert:not(:has(.parts)) .bys{grid-row:1/3;align-self:center}
+.cert:not(:has(.parts))>*{grid-row:1/3}
+.parts{grid-column:3/-1}
+@media(prefers-reduced-motion:no-preference){
+ .mark path{transition:transform .8s calc(.15s + var(--i)*.09s) var(--out),opacity .5s calc(.15s + var(--i)*.09s)}
+ .js [data-r]:not(.in) .mark path{transform:translate(-9px,27px);opacity:0}
+ .art .d{stroke-dasharray:1;transition:stroke-dashoffset 1.6s .25s var(--out)}
+ .js [data-r]:not(.in) .art .d{stroke-dashoffset:1}
+ .in .art .tw{animation:twinkle 2.8s ease-in-out infinite alternate}
+ .in .art .tw:nth-of-type(even){animation-delay:-1.4s}
+ .in .art .run{animation:run 2.7s linear infinite}
+ .in .art .caret{animation:blink 1.1s steps(1) infinite}
+ .in .art .slide{animation:slide 5s ease-in-out infinite alternate}
+ @keyframes twinkle{from{transform:scale(.7);opacity:.55}}
+ @keyframes run{0%{opacity:1;stroke-dasharray:.12 1;stroke-dashoffset:.12}50%,100%{opacity:1;stroke-dasharray:.12 1;stroke-dashoffset:-1}}
+ @keyframes blink{50%{opacity:0}}
+ @keyframes slide{to{transform:translateX(196px)}}
+}
+@media(max-width:940px){.cert{grid-template-columns:150px 72px 1fr;column-gap:18px}.cert .art{width:150px}.cert>.see,.cert>.doing{grid-column:3;grid-row:2;justify-self:start}.cert:not(:has(.parts)) .bys,.cert:not(:has(.parts)) .bys+div{grid-row:1}.cert:has(.parts) .art,.cert:has(.parts) .bys{grid-row:1/4}.parts{grid-row:3;grid-template-columns:1fr}}
+@media(max-width:600px){.cert,.cert:has(.parts){grid-template-columns:56px 1fr}.cert .art,.cert:has(.parts) .art{grid-column:1/-1;grid-row:1;width:100%;height:170px}.cert .bys,.cert:has(.parts) .bys,.cert:not(:has(.parts)) .bys{grid-row:2/4;align-self:start}.cert .bys+div,.cert:not(:has(.parts)) .bys+div{grid-row:2}.cert>.see,.cert>.doing{grid-column:2;grid-row:3}.parts{grid-column:1/-1;grid-row:4}}
+@media(min-width:601px) and (max-width:940px){.cert .art,.cert:has(.parts) .art{height:150px;align-self:start}.cert:not(:has(.parts)) .bys+div{align-self:end}.cert>.see,.cert>.doing{align-self:start}}
+@media(max-width:600px){.cert>.doing{margin-top:-8px}}
